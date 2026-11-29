@@ -13,6 +13,8 @@ That self-reported log drives the scoring. A natural-language request (e.g. "sli
 for counting subarrays instead of length") is interpreted by OpenAI and matched against LeetCode's
 live catalog.
 
+![LeetCode Coach web UI: today's pick targets a weak Sliding Window pattern, with the reasoning shown and alternatives below](docs/screenshot.png)
+
 **Highlights**
 
 - Additive scoring engine — seven independent `IRecommendationScorer`s, each explaining its part
