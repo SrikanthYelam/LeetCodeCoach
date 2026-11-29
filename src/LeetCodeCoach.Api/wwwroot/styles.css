@@ -232,6 +232,10 @@ button:active {
   margin-bottom: 0.4rem;
 }
 
+#activeProblemLabel {
+  margin-bottom: 1rem;
+}
+
 .hint-text {
   margin-top: 0;
   margin-bottom: 1rem;
