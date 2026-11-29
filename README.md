@@ -1,6 +1,6 @@
 # LeetCode Coach
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/SrikanthYelam/LeetCodeCoach/actions/workflows/ci.yml/badge.svg)](https://github.com/SrikanthYelam/LeetCodeCoach/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A personalized LeetCode practice recommender built with .NET 10. Instead of LeetCode's Daily
