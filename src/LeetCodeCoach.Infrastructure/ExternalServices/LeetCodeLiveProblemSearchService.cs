@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.RegularExpressions;
 using LeetCodeCoach.Application.Interfaces;
 using LeetCodeCoach.Application.Models;
+using LeetCodeCoach.Application.Recommendation;
 using LeetCodeCoach.Domain.Entities;
 using LeetCodeCoach.Domain.Enums;
 
@@ -115,14 +116,17 @@ public class LeetCodeLiveProblemSearchService : ILiveProblemSearchService
             return null;
         }
 
+        var withoutNumber = ProblemTitleQuery.StripProblemNumber(rawInput);
+
         var results = await _client.SearchQuestionsAsync(
             tagSlug: null,
-            searchKeywords: rawInput,
+            searchKeywords: withoutNumber,
             difficulty: null,
             TitleSearchCandidateLimit,
             cancellationToken);
 
-        return results.FirstOrDefault(r => string.Equals(r.Title, rawInput, StringComparison.OrdinalIgnoreCase));
+        return results.FirstOrDefault(r => string.Equals(r.Title, rawInput.Trim(), StringComparison.OrdinalIgnoreCase)
+            || string.Equals(r.Title, withoutNumber, StringComparison.OrdinalIgnoreCase));
     }
 
     private static Problem ToProblem(LeetCodeQuestionSummary summary, string? description)

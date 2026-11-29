@@ -383,6 +383,18 @@ public class ProblemRecommendationServiceTests
     }
 
     [Fact]
+    public async Task RecommendAsync_WithInput_TitleMatchIgnoresLeadingProblemNumber()
+    {
+        // LeetCode lists problems as "76. Minimum Window Substring"; pasting that should still be
+        // a local title match (understanding/live-search fakes throw if reached).
+        var (service, _) = CreateService();
+
+        var result = await service.RecommendAsync(new RecommendationRequest { Input = "76. Minimum Window Substring" });
+
+        Assert.Equal(TestProblems.SlidingWindowHard.Id, result.Problem.Id);
+    }
+
+    [Fact]
     public async Task RecommendAsync_WithInput_NoTitleMatch_FallsThroughToUnderstandingService()
     {
         var understanding = FakeProblemUnderstandingService.Returning(

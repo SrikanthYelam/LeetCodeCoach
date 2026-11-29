@@ -189,7 +189,9 @@ public class ProblemRecommendationService : IProblemRecommendationService
     private async Task<IReadOnlyList<Problem>> FindLocalTitleMatchesAsync(string input, CancellationToken cancellationToken)
     {
         var all = await _problemRepository.GetAllProblemsAsync(cancellationToken);
-        return all.Where(p => p.Title.Contains(input, StringComparison.OrdinalIgnoreCase)).ToList();
+        var withoutNumber = ProblemTitleQuery.StripProblemNumber(input);
+        return all.Where(p => p.Title.Contains(input, StringComparison.OrdinalIgnoreCase)
+            || p.Title.Contains(withoutNumber, StringComparison.OrdinalIgnoreCase)).ToList();
     }
 
     private async Task<ProblemRecommendation> RecommendFromPatternAsync(
