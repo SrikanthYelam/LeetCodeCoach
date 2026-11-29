@@ -1,0 +1,6 @@
+@LeetCodeCoach.Api_HostAddress = http://localhost:5210
+
+GET {{LeetCodeCoach.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

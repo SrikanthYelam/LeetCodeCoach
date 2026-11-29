@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1><span class="brand-mark">LC</span><span class="brand-text">LeetCode Coach</span></h1>
+    <div id="statsStrip" class="stats-strip"></div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Get a recommendation</h2>
+      <label for="inputText">Describe what you're looking for (optional)</label>
+      <textarea id="inputText" rows="2" placeholder="e.g. sliding window problem for counting subarrays, instead of length"></textarea>
+      <p class="muted hint-text">
+        Interpreted by AI and matched against LeetCode's live catalog, not just the local dataset —
+        this takes longer (several seconds) and can vary between requests. Leave blank for the
+        fast, deterministic pattern/difficulty search below.
+      </p>
+      <div class="controls">
+        <select id="patternSelect">
+          <option value="">Any pattern</option>
+        </select>
+        <select id="difficultySelect">
+          <option value="">Any difficulty</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+        <button id="recommendBtn">Recommend</button>
+        <button id="todayBtn">Today's pick</button>
+      </div>
+      <div id="recommendError" class="error" hidden></div>
+      <div id="recommendationResult"></div>
+    </section>
+
+    <section class="card" id="feedbackSection">
+      <h2>Log feedback</h2>
+      <div id="activeProblemLabel" class="muted">
+        No problem selected yet — get a recommendation above and click "Log practice for this".
+      </div>
+      <form id="feedbackForm" hidden>
+        <input type="hidden" id="feedbackProblemId">
+
+        <label>Solved?
+          <select id="solvedSelect">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </label>
+
+        <label>Attempts
+          <input type="number" id="attemptsInput" min="1" value="1">
+        </label>
+
+        <label>Time taken (minutes)
+          <input type="number" id="timeTakenInput" min="0" placeholder="optional">
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="usedHintInput"> Used a hint
+        </label>
+
+        <label>Confidence
+          <select id="confidenceSelect">
+            <option value="">—</option>
+            <option value="1">1 - very unsure</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5 - very confident</option>
+          </select>
+        </label>
+
+        <label>Notes
+          <textarea id="notesInput" rows="3" placeholder="What tripped you up, if anything?"></textarea>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="shouldRevisitInput"> Revisit this later
+        </label>
+
+        <button type="submit" id="feedbackSubmitBtn">Log feedback</button>
+        <button type="button" id="cancelEditBtn" class="secondary-btn" hidden>Cancel</button>
+      </form>
+      <div id="feedbackMessage" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2>Your progress</h2>
+      <div id="progressError" class="error" hidden></div>
+      <div id="weakPatternsTable"></div>
+      <h3>History</h3>
+      <div class="controls">
+        <input type="text" id="historySearchInput" placeholder="Search title or notes...">
+        <select id="historyStatusFilter">
+          <option value="">All</option>
+          <option value="solved">Solved</option>
+          <option value="failed">Failed</option>
+        </select>
+      </div>
+      <div id="historyList"></div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
